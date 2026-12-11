@@ -20,17 +20,25 @@ Typical screens have nonlinear outputs. This means that if your psychtoolbox or 
 
 In visual psychophysics, we want to have a linear mapping between the input and output, and therefore we "linearize" monitors. This page describes how we do it in the lab.
 
-# You will need
+# Option 1
 
--   Light meter device, like PCA-L335 (can be found in PTA's office). There are other similar devices available[^1].
+This (preferred) option uses a custom-built spectrometer and the accompanying software: [wieluk/OSpRad](https://github.com/wieluk/OSpRad). The spectrometer lives in the PI's office.
 
-    ![](images/pce-l335-light-meter.png)
+# Option 2
 
--   A computer with two independent screens, one output screen and one experimenter screen (can be a laptop with an external screen) running psychtoolbox. For this procedure it does not have to be a linux computer, since timing is not important.
+This is an older, simpler, somewhat outdated version.
+
+## You will need
+
+- Light meter device, like PCA-L335 (can be found in PTA's office). There are other similar devices available[^1].
+
+  ![](images/pce-l335-light-meter.png)
+
+- A computer with two independent screens, one output screen and one experimenter screen (can be a laptop with an external screen) running psychtoolbox. For this procedure it does not have to be a linux computer, since timing is not important.
 
 [^1]: There are also fancy spectrometers ranging from 200 to 20000 Euros in price, which can be connected to the computer via a USB. This allows to store the color spectra automatically. For simple gamma correction a lux meter is enough though.
 
-# General info
+## General info
 
 For luminance measurement on a certain screen (output screen), two monitors and a spectrophotometer are required. The Psychtoolbox script is run on the primary display monitor, while the luminance of the output secondary screen is being measured. For the measurement, you need to stabilize the photometer on chinrest or anywhere in front of the output screen. In the worst case, a second person can hold the photometer at a constant distance.
 
@@ -46,19 +54,19 @@ However, it is better to note them on paper or - even better - in a spreadsheet 
 
 When the script is run without an error, it automatically saves the 17 values into a mat-file (but it is better to note them on paper as well, as mentioned above). Importantly, if you care about the absolute lux values, the room in which brightness is measured has to be as dark as possible. Thus, the primary display monitor ideally should be covered with dark tissue during the procedure if it is not isolated.
 
-# Operation
+## Operation
 
--   open [`saveReadings.m`](saveReadings.m){download="saveReadings.m"} and edit the general info. If you want to customize the measurement, you may change the parameters as well.
+- open [`saveReadings.m`](saveReadings.m){download="saveReadings.m"} and edit the general info. If you want to customize the measurement, you may change the parameters as well.
 
--   run `saveReadings.m` (alternatively, you may call [`saveMonitorPhotometerReadings.m`](saveMonitorPhotometerReadings.m){download="saveMonitorPhotometerReadings.m"} directly: `vals = saveMonitorPhotometerReadings(17, 'red')`)
+- run `saveReadings.m` (alternatively, you may call [`saveMonitorPhotometerReadings.m`](saveMonitorPhotometerReadings.m){download="saveMonitorPhotometerReadings.m"} directly: `vals = saveMonitorPhotometerReadings(17, 'red')`)
 
--   then, call [`createGammaFromSavedReadings.m`](createGammaFromSavedReadings.m){download="createGammaFromSavedReadings.m"} to create gamma tables
+- then, call [`createGammaFromSavedReadings.m`](createGammaFromSavedReadings.m){download="createGammaFromSavedReadings.m"} to create gamma tables
 
-    ```matlab
-    [displayBaseline, displayRange, displayGamma, maxLevel] = createGammaFromSavedReadings(labName, screenName, 'plot', 0)
-    ```
+  ``` matlab
+  [displayBaseline, displayRange, displayGamma, maxLevel] = createGammaFromSavedReadings(labName, screenName, 'plot', 0)
+  ```
 
-    The script will fit a gamma curve to the brightness readings you recorded.
+  The script will fit a gamma curve to the brightness readings you recorded.
 
 Two gamma tables and two spline tables will be saved: one with RGB and one with gray. You need to decide which one is used (default for experiments: rgb_gamma). If you want to make further customization please dig into the scripts.
 
@@ -68,7 +76,7 @@ Two gamma tables and two spline tables will be saved: one with RGB and one with 
 
 [Link to saved values and Gamma lookup tables for MRI display devices](https://github.com/visualneuroscience/visualneuroscience.github.io/tree/main/resources/gamma-correction/luxMeasMRI/)
 
-# Usage
+## Usage
 
 In Psychtoolbox, you can load a saved gamma table
 
