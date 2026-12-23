@@ -22,7 +22,7 @@ In visual psychophysics, we want to have a linear mapping between the input and 
 
 # Option 1
 
-This (preferred) option uses a custom-built spectrometer and the accompanying software: [wieluk/OSpRad](https://github.com/wieluk/OSpRad). The spectrometer lives in the PI's office.
+This (preferred) option uses a custom-built spectrometer and the accompanying software: [wieluk/OSpRad](https://github.com/wieluk/OSpRad). The spectrometer lives in the PI's office. The advantage of spectrometer is that it directly measures the radiance spectra per wavelength, which can be used to produce gamma LUT and derive luminance measurements in cd/m2. This information is also critical to precisely control per-channel color luminance.
 
 The VPixx3D has been measured using this OSpRad with default settings at two distances, one at the center of the [minotor](#mointor), and one roughly at [subjects](#subject)' position in the chinrest in the fully dark room with all sources of light covered (infrared eyetracker LIDs, shutter sync), and the corresponding measurements are saved in <https://github.com/visualneuroscience/visualneuroscience.github.io/tree/main/resources/gamma-correction/spcMeasVPixx/>
 
